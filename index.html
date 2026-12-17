@@ -28,6 +28,7 @@ header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;flex-wrap:wrap;padding-block:8px}
 .logo{font-weight:800;font-size:21px;text-decoration:none;color:#fff}.logo b{color:var(--gold)}
 nav{display:flex;gap:4px;flex-wrap:wrap}nav a{color:#c9d4e5;text-decoration:none;font-size:15px;font-weight:500;padding:10px 10px;border-radius:8px}nav a:hover{color:#fff;background:#1d3b63}
+nav a.nav-cta{background:var(--gold);color:#0f2a4a;font-weight:700;margin-left:6px}nav a.nav-cta:hover{background:#ffc75f;color:#0f2a4a}
 .dd{position:relative}.dd>button{font:inherit;font-size:15px;font-weight:500;color:#c9d4e5;background:none;border:0;padding:10px 10px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:44px}.dd>button:hover,.dd>button[aria-expanded=true]{color:#fff;background:#1d3b63}
 .car{width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
 .ddm{position:absolute;top:calc(100% + 6px);left:0;min-width:270px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.18);z-index:10}
@@ -35,7 +36,7 @@ nav{display:flex;gap:4px;flex-wrap:wrap}nav a{color:#c9d4e5;text-decoration:none
 </style>
 <header><div class="wrap">
 <a class="logo" href="#beranda">YUMA<b>EDU</b></a>
-<nav aria-label="Menu utama"><a href="#layanan">Layanan</a><div class="dd"><button type="button" id="ddb" aria-expanded="false" aria-controls="ddm">Bahan Ajar <span class="car" aria-hidden="true"></span></button><div class="ddm" id="ddm" hidden><a href="#bahan-ajar" data-pick="erp"><b>ERP Odoo</b><span>21 pertemuan · teori dan praktikum</span></a><a href="#bahan-ajar" data-pick="gt"><b>Gambar Teknik</b><span>6 BAB · praktik SolidWorks</span></a></div></div><a href="#kelas">Kelas & Sertifikat</a><a href="#cbt">Ujian CBT</a><a href="#olah-data">Olah Data</a><a href="#profil">Profil</a></nav>
+<nav aria-label="Menu utama"><a href="#layanan">Layanan</a><div class="dd"><button type="button" id="ddb" aria-expanded="false" aria-controls="ddm">Bahan Ajar <span class="car" aria-hidden="true"></span></button><div class="ddm" id="ddm" hidden><a href="#bahan-ajar" data-pick="erp"><b>ERP Odoo</b><span>21 pertemuan · teori dan praktikum</span></a><a href="#bahan-ajar" data-pick="gt"><b>Gambar Teknik</b><span>6 BAB · praktik SolidWorks</span></a></div></div><a href="#kelas">Kelas & Sertifikat</a><a href="#cbt">Ujian CBT</a><a href="#olah-data">Olah Data</a><a href="#profil">Profil</a><a href="#daftar" class="nav-cta">Daftar</a></nav>
 </div></header>
 
 <style>
@@ -115,6 +116,46 @@ details.p summary::-webkit-details-marker{display:none}
 <div class="pay"><div><b>Paket materi <span id="pmk">ERP</span>: PPT + video <span id="np">21</span> <span id="nu">pertemuan</span></b><p>Sekali bayar untuk membuka semua slide dan video. Harga dan masa akses diumumkan saat pendaftaran dibuka.</p></div><button class="btn gold" id="beli" type="button" style="background:var(--navy);color:#fff">Beli akses</button></div>
 <div id="list" aria-live="polite"></div>
 </main>
+</div>
+</div></section>
+
+<style>
+.dft{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.dft .side{flex:1 1 280px;background:var(--navy);color:#fff;border-radius:16px;padding:24px}
+.dft .side ol{margin:12px 0 0;padding-left:20px;color:#c9d4e5}.dft .side li{padding:4px 0}.dft .side li b{color:#fff}
+.dft form,.dft .ok{flex:999 1 520px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px 18px}
+.dft label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.dft input,.dft select{font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:46px}
+.dft .full{grid-column:1/-1}.dft .chk{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;color:var(--mute)}.dft .chk input{min-height:auto;width:20px;height:20px;margin-top:2px}
+.dft .err{color:#b91c1c;font-size:14px;margin:0}
+.dft .ok{display:block}.dft [hidden]{display:none!important}.ok .kode{font-size:30px;font-weight:800;letter-spacing:2px;color:var(--navy);background:var(--goldbg);border:1.5px dashed var(--gold);border-radius:12px;padding:12px 18px;display:inline-block;margin:6px 0 14px}
+.va{border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}.va b{display:block;margin-bottom:4px}
+</style>
+<section class="sec" id="daftar"><div class="wrap">
+<h2>Daftar pelatihan dan materi</h2>
+<p class="sub">Isi data diri, pilih program, lalu lanjutkan pembayaran dengan virtual account.</p>
+<div class="dft">
+<div class="side"><b style="font-size:18px">Alur pendaftaran</b><ol><li><b>Isi formulir</b> dan pilih program</li><li><b>Dapatkan kode pendaftaran</b></li><li><b>Bayar dengan virtual account</b> sesuai tagihan</li><li><b>Akses dibuka</b> setelah pembayaran terkonfirmasi</li></ol><p style="color:#a9b8ce;font-size:14px;margin:16px 0 0">Data hanya dipakai untuk pendaftaran dan tidak dibagikan ke pihak lain.</p></div>
+<form id="fd" novalidate>
+<label>Nama lengkap<input id="d-nama" name="nama" autocomplete="name" required maxlength="120"></label>
+<label>Email<input id="d-email" name="email" type="email" autocomplete="email" required maxlength="160"></label>
+<label>Nomor WhatsApp<input id="d-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" required maxlength="20"></label>
+<label>Instansi atau kampus<input id="d-ins" name="instansi" autocomplete="organization" maxlength="160"></label>
+<label class="full">Program<select id="d-prog" name="program" required><option value="">Pilih program</option><option>Pelatihan ERP Odoo</option><option>Pelatihan Gambar Teknik SolidWorks</option><option>Paket materi ERP Odoo</option><option>Paket materi Gambar Teknik</option><option>Pelatihan KPI</option><option>Konsultasi olah data</option></select></label>
+<label class="full">Metode pembayaran<select id="d-bayar" name="metode"><option>Virtual Account</option></select></label>
+<label class="chk full"><input id="d-ok" type="checkbox" required> Saya menyetujui data ini dipakai untuk pendaftaran dan dihubungi lewat WhatsApp atau email.</label>
+<p class="err full" id="d-err" aria-live="polite"></p>
+<div class="full"><button class="btn gold" id="d-kirim" type="submit">Daftar dan lanjut ke pembayaran</button></div>
+</form>
+<div class="ok" id="d-ok-box" hidden>
+<b style="font-size:20px">Pendaftaran berhasil</b>
+<p style="color:var(--mute);margin:6px 0 0">Simpan kode pendaftaran Anda:</p>
+<div class="kode" id="d-kode"></div>
+<div><b>Program:</b> <span id="d-rprog"></span></div>
+<div class="va"><b>Pembayaran virtual account</b><span style="color:var(--mute);font-size:15px">Nomor virtual account dan jumlah tagihan dikirim admin ke WhatsApp dan email Anda dalam 1×24 jam. Bayar hanya ke nomor virtual account atas nama PT Literasi Cerdas Nusantara yang dikirim admin.</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn gold" id="d-wa-link" href="#" target="_blank" rel="noopener">Minta nomor virtual account via WhatsApp</a><button class="btn ghost" type="button" id="d-baru">Daftar lagi</button></div>
+<p style="font-size:13px;color:var(--mute);margin:10px 0 0">WhatsApp admin: +62 852-8622-6280</p>
+</div>
 </div>
 </div></section>
 
@@ -248,8 +289,26 @@ b.addEventListener('click',e=>{e.stopPropagation();tog(m.hidden)});
 document.addEventListener('click',e=>{if(!m.hidden&&!m.contains(e.target))tog(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){tog(false);b.focus()}});
 m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{tog(false);document.querySelector('.chip.mk[data-mk='+a.dataset.pick+']').click()}));}
+
+{const f=$('fd'),err=$('d-err'),btn=$('d-kirim');
+const gen=()=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',a=new Uint32Array(6);crypto.getRandomValues(a);return 'YE-'+[...a].map(x=>c[x%c.length]).join('')};
+f.addEventListener('submit',async e=>{e.preventDefault();err.textContent='';
+const d={nama:$('d-nama').value.trim(),email:$('d-email').value.trim(),whatsapp:$('d-wa').value.replace(/[^0-9+ ]/g,'').trim(),instansi:$('d-ins').value.trim()||null,program:$('d-prog').value,metode_bayar:'Virtual Account',setuju:$('d-ok').checked};
+if(d.nama.length<3)return err.textContent='Nama lengkap minimal 3 huruf.';
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email))return err.textContent='Email belum benar.';
+if(!/^[0-9+ ]{9,20}$/.test(d.whatsapp))return err.textContent='Nomor WhatsApp belum benar.';
+if(!d.program)return err.textContent='Pilih program terlebih dahulu.';
+if(!d.setuju)return err.textContent='Centang persetujuan terlebih dahulu.';
+btn.disabled=true;btn.textContent='Mengirim…';
+let ok=false;for(let i=0;i<3&&!ok;i++){d.kode=gen();try{const r=await fetch(SB+'/rest/v1/pendaftaran',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(d)});if(r.ok)ok=true;else if(r.status!==409)break}catch(x){break}}
+btn.disabled=false;btn.textContent='Daftar dan lanjut ke pembayaran';
+if(!ok)return err.textContent='Pendaftaran belum terkirim. Periksa koneksi lalu coba lagi, atau hubungi admin di WhatsApp +62 852-8622-6280.';
+$('d-kode').textContent=d.kode;$('d-rprog').textContent=d.program;
+$('d-wa-link').href='https://wa.me/6285286226280?text='+encodeURIComponent('Halo admin YUMAEDU, saya '+d.nama+' sudah mendaftar '+d.program+' dengan kode '+d.kode+'. Mohon kirim nomor virtual account untuk pembayaran.');
+f.hidden=true;$('d-ok-box').hidden=false;f.reset();$('daftar').scrollIntoView()});
+$('d-baru').addEventListener('click',()=>{$('d-ok-box').hidden=true;f.hidden=false;$('d-nama').focus()});}
 $('lihatgt').addEventListener('click',()=>document.querySelector('.chip.mk[data-mk=gt]').click());
-$('beli').addEventListener('click',()=>{try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}});
+$('beli').addEventListener('click',()=>{$('d-prog').value=cur==='gt'?'Paket materi Gambar Teknik':'Paket materi ERP Odoo';$('daftar').scrollIntoView();$('d-nama').focus({preventScroll:true})});
 $('tutup').addEventListener('click',()=>{try{$('dlg').close()}catch(e){$('dlg').removeAttribute('open')}});
 }
 </script>

@@ -31,7 +31,7 @@ nav{display:flex;gap:4px;flex-wrap:wrap}nav a{color:#c9d4e5;text-decoration:none
 </style>
 <header><div class="wrap">
 <a class="logo" href="#beranda">YUMA<b>EDU</b></a>
-<nav aria-label="Menu utama"><a href="#layanan">Layanan</a><a href="#bahan-ajar">Bahan Ajar</a><a href="#kelas">Kelas & Sertifikat</a><a href="#cbt">Ujian CBT</a><a href="#olah-data">Olah Data</a><a href="#profil">Profil</a></nav>
+<nav aria-label="Menu utama"><a href="#layanan">Layanan</a><a href="#bahan-ajar">Bahan Ajar</a><a href="#gambar-teknik">Gambar Teknik</a><a href="#kelas">Kelas & Sertifikat</a><a href="#cbt">Ujian CBT</a><a href="#olah-data">Olah Data</a><a href="#profil">Profil</a></nav>
 </div></header>
 
 <style>
@@ -112,6 +112,32 @@ details.p summary::-webkit-details-marker{display:none}
 </div></section>
 
 <style>
+.gt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.gt div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.gt i{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--goldbg);color:var(--goldink);font-weight:800;margin-bottom:10px}
+.gt b{display:block;font-size:17px}.gt span{font-size:14px;color:var(--mute)}
+.mix{display:flex;height:14px;border-radius:999px;overflow:hidden;margin:10px 0 6px}.mix span{display:block}
+</style>
+<section class="sec" id="gambar-teknik"><div class="wrap">
+<h2>Gambar Teknik dengan SolidWorks</h2>
+<p class="sub">Mata kuliah terpisah dari ERP. Mahasiswa belajar dari sketsa sampai daftar bahan, lalu diuji lewat CBT dan praktik langsung di SolidWorks.</p>
+<div class="gt">
+<div><i>1</i><b>Sketch</b><span>Status under, fully, dan over defined, relasi, Mirror, dan pola sketsa.</span></div>
+<div><i>2</i><b>Part modeling</b><span>Extrude, Revolve, Shell, Hole Wizard, fillet, chamfer, material, dan Mass Properties.</span></div>
+<div><i>3</i><b>Assembly</b><span>Mate Concentric dan Coincident, Interference Detection, Exploded View, Toolbox.</span></div>
+<div><i>4</i><b>Drawing</b><span>Standard 3 View, proyeksi Eropa, skala, potongan, detail, dan title block.</span></div>
+<div><i>5</i><b>Bill of Materials</b><span>Tabel BOM, balloon, BOM indented, Custom Properties, dan hitung kebutuhan komponen.</span></div>
+<div><i>6</i><b>Praktik terpadu</b><span>Alur sketsa sampai BOM dan pemeriksaan desain sebelum dikirim ke produksi.</span></div>
+</div>
+<div style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:16px">
+<b style="font-size:18px">Ujian CBT Gambar Teknik: 51 soal, 425 poin</b>
+<div class="mix" aria-hidden="true"><span style="width:36.5%;background:#0f2a4a"></span><span style="width:23.5%;background:#3b6ea8"></span><span style="width:21.2%;background:#f5b544"></span><span style="width:18.8%;background:#c2410c"></span></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute)"><span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#0f2a4a;margin-right:6px"></i><b style="color:var(--ink)">31</b> pilihan ganda (155 poin)</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#3b6ea8;margin-right:6px"></i><b style="color:var(--ink)">10</b> teori (100 poin)</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#f5b544;margin-right:6px"></i><b style="color:var(--ink)">6</b> praktik SolidWorks (90 poin)</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#c2410c;margin-right:6px"></i><b style="color:var(--ink)">4</b> studi kasus (80 poin)</span></div>
+<p style="margin:12px 0 0;font-size:14px;color:var(--mute)">Soal praktik dikerjakan di SolidWorks: volume dan massa dari Mass Properties ditulis di jawaban, file part, assembly, atau drawing dikirim sesuai petunjuk dosen. Jadwal dan kode akses ujian diumumkan dosen.</p>
+</div>
+</div></section>
+
+<style>
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
 .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 .step i{font-style:normal;width:34px;height:34px;border-radius:999px;background:var(--gold);color:#0f2a4a;display:grid;place-items:center;font-weight:800;margin-bottom:10px}
@@ -151,7 +177,7 @@ details.p summary::-webkit-details-marker{display:none}
 <section class="sec" id="cbt" style="padding-top:40px"><div class="wrap">
 <div class="cbt">
 <div class="l"><h2 style="font-size:clamp(26px,3vw,34px)">Ujian CBT ERP Odoo</h2>
-<p>Ujian online untuk mahasiswa kelas ERP dan peserta pelatihan. Masuk dengan NIM, nama lengkap, dan kode kelas.</p>
+<p>Ujian online ERP Odoo untuk mahasiswa kelas ERP dan peserta pelatihan. Ujian Gambar Teknik dijadwalkan terpisah. Masuk dengan NIM, nama lengkap, dan kode kelas.</p>
 <ul><li>Pilihan ganda dan esai, waktu ujian 90 menit</li><li>Maksimal 2 kali percobaan</li><li>Pindah tab atau keluar layar dihitung pelanggaran</li><li>Kode akses ujian diberikan oleh dosen</li></ul></div>
 <div class="r">
 <a class="btn gold" href="https://yudimaulana436-lang.github.io/sertifikasi-erp-unpam/" target="_blank" rel="noopener">Masuk ujian CBT</a>
@@ -210,7 +236,7 @@ const rows=data.filter(p=>(filt==='semua'||p.jenis.startsWith(filt))&&(!q||(p.ju
 $('list').innerHTML=rows.length?rows.map(p=>`<details class="p"><summary><span class="no"><span><small>Pert.</small>${p.nomor}</span></span><span class="pt"><b>${esc(p.judul)}</b><span>${esc(p.jenis)}${p.tool&&p.tool!=='-'?' · '+esc(p.tool):''} · ${p.sub_bab.length} sub-bab</span></span><span class="tags"><span class="t-pdf">PDF gratis</span>${p.gratis?'<span class="t-ppt">PPT</span><span class="t-vid">Video</span>':'<span class="t-lock">PPT + Video terkunci</span>'}</span></summary><div class="body"><p><b>Capaian:</b> ${esc(p.capaian)}</p><ol>${p.sub_bab.map(s=>`<li>${esc(s.judul)}</li>`).join('')}</ol></div></details>`).join(''):'<p style="color:var(--mute)">Tidak ada pertemuan yang cocok.</p>';
 }
 function set(d,live){data=d.slice().sort((a,b)=>a.nomor-b.nomor);data.forEach(p=>p.sub_bab.sort((a,b)=>a.urutan-b.urutan));$('np').textContent=$('f-pert').textContent=data.length;$('st').textContent=data.length+' pertemuan · '+(live?'data langsung dari database Supabase':'salinan data database (pratinjau)');draw()}
-fetch(SB+'/rest/v1/pertemuan?select=nomor,judul,jenis,tool,capaian,gratis,sub_bab(urutan,judul)&order=nomor',{headers:{apikey:KEY,Authorization:'Bearer '+KEY}}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>d.length?set(d,true):set(SNAP,false)).catch(()=>set(SNAP,false));
+fetch(SB+'/rest/v1/pertemuan?select=nomor,judul,jenis,tool,capaian,gratis,sub_bab(urutan,judul),mata_kuliah!inner(kode)&mata_kuliah.kode=eq.22TID0433&order=nomor',{headers:{apikey:KEY,Authorization:'Bearer '+KEY}}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>d.length?set(d,true):set(SNAP,false)).catch(()=>set(SNAP,false));
 $('q').addEventListener('input',draw);
 document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{filt=b.dataset.f;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));
 $('beli').addEventListener('click',()=>{try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}});

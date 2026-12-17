@@ -36,7 +36,7 @@ nav a.nav-cta{background:var(--gold);color:#0f2a4a;font-weight:700;margin-left:6
 </style>
 <header><div class="wrap">
 <a class="logo" href="#beranda">YUMA<b>EDU</b></a>
-<nav aria-label="Menu utama"><a href="#layanan">Layanan</a><div class="dd"><button type="button" id="ddb" aria-expanded="false" aria-controls="ddm">Bahan Ajar <span class="car" aria-hidden="true"></span></button><div class="ddm" id="ddm" hidden><a href="#bahan-ajar" data-pick="erp"><b>ERP Odoo</b><span>21 pertemuan · teori dan praktikum</span></a><a href="#bahan-ajar" data-pick="gt"><b>Gambar Teknik</b><span>6 BAB · praktik SolidWorks</span></a></div></div><a href="#kelas">Kelas & Sertifikat</a><a href="#cbt">Ujian CBT</a><a href="#olah-data">Olah Data</a><a href="#profil">Profil</a><a href="#daftar" class="nav-cta">Daftar</a></nav>
+<nav aria-label="Menu utama"><a href="#layanan">Layanan</a><div class="dd"><button type="button" id="ddb" aria-expanded="false" aria-controls="ddm">Bahan Ajar <span class="car" aria-hidden="true"></span></button><div class="ddm" id="ddm" hidden><a href="#bahan-ajar" data-pick="erp"><b>ERP Odoo</b><span>21 pertemuan · teori dan praktikum</span></a><a href="#bahan-ajar" data-pick="gt"><b>Gambar Teknik</b><span>6 BAB · praktik SolidWorks</span></a></div></div><a href="#kelas">Kelas & Sertifikat</a><a href="#cbt">Ujian CBT</a><a href="#olah-data">Olah Data</a><a href="#profil">Profil</a><a href="akun.html">Masuk</a><a href="akun.html#daftar" class="nav-cta">Daftar</a></nav>
 </div></header>
 
 <style>
@@ -132,29 +132,16 @@ details.p summary::-webkit-details-marker{display:none}
 .va{border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}.va b{display:block;margin-bottom:4px}
 </style>
 <section class="sec" id="daftar"><div class="wrap">
-<h2>Daftar pelatihan dan materi</h2>
-<p class="sub">Isi data diri, pilih program, lalu lanjutkan pembayaran dengan virtual account.</p>
+<h2>Daftar dan bayar</h2>
+<p class="sub">Buat akun peserta, pilih kelas, lalu bayar dengan QRIS atau virtual account.</p>
 <div class="dft">
-<div class="side"><b style="font-size:18px">Alur pendaftaran</b><ol><li><b>Isi formulir</b> dan pilih program</li><li><b>Dapatkan kode pendaftaran</b></li><li><b>Bayar dengan virtual account</b> sesuai tagihan</li><li><b>Akses dibuka</b> setelah pembayaran terkonfirmasi</li></ol><p style="color:#a9b8ce;font-size:14px;margin:16px 0 0">Data hanya dipakai untuk pendaftaran dan tidak dibagikan ke pihak lain.</p></div>
-<form id="fd" novalidate>
-<label>Nama lengkap<input id="d-nama" name="nama" autocomplete="name" required maxlength="120"></label>
-<label>Email<input id="d-email" name="email" type="email" autocomplete="email" required maxlength="160"></label>
-<label>Nomor WhatsApp<input id="d-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" required maxlength="20"></label>
-<label>Instansi atau kampus<input id="d-ins" name="instansi" autocomplete="organization" maxlength="160"></label>
-<label class="full">Program<select id="d-prog" name="program" required><option value="">Pilih program</option><option>Pelatihan ERP Odoo</option><option>Pelatihan Gambar Teknik SolidWorks</option><option>Paket materi ERP Odoo</option><option>Paket materi Gambar Teknik</option><option>Pelatihan KPI</option><option>Konsultasi olah data</option></select></label>
-<label class="full">Metode pembayaran<select id="d-bayar" name="metode"><option>Virtual Account</option></select></label>
-<label class="chk full"><input id="d-ok" type="checkbox" required> Saya menyetujui data ini dipakai untuk pendaftaran dan dihubungi lewat WhatsApp atau email.</label>
-<p class="err full" id="d-err" aria-live="polite"></p>
-<div class="full"><button class="btn gold" id="d-kirim" type="submit">Daftar dan lanjut ke pembayaran</button></div>
-</form>
-<div class="ok" id="d-ok-box" hidden>
-<b style="font-size:20px">Pendaftaran berhasil</b>
-<p style="color:var(--mute);margin:6px 0 0">Simpan kode pendaftaran Anda:</p>
-<div class="kode" id="d-kode"></div>
-<div><b>Program:</b> <span id="d-rprog"></span></div>
-<div class="va"><b>Pembayaran virtual account</b><span style="color:var(--mute);font-size:15px">Nomor virtual account dan jumlah tagihan dikirim admin ke WhatsApp dan email Anda dalam 1×24 jam. Bayar hanya ke nomor virtual account atas nama PT Literasi Cerdas Nusantara yang dikirim admin.</span></div>
-<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn gold" id="d-wa-link" href="#" target="_blank" rel="noopener">Minta nomor virtual account via WhatsApp</a><button class="btn ghost" type="button" id="d-baru">Daftar lagi</button></div>
-<p style="font-size:13px;color:var(--mute);margin:10px 0 0">WhatsApp admin: +62 852-8622-6280</p>
+<div class="side"><b style="font-size:18px">Alur pendaftaran</b><ol><li><b>Buat akun</b> dengan email dan kata sandi</li><li><b>Pilih kelas</b> pelatihan atau paket materi</li><li><b>Bayar dengan QRIS atau virtual account</b></li><li><b>Akses dibuka</b> setelah pembayaran terkonfirmasi</li></ol></div>
+<div class="ok">
+<b style="font-size:20px">Akun peserta</b>
+<p style="color:var(--mute);margin:6px 0 16px">Dengan akun, Anda bisa melihat tagihan, memilih metode bayar, dan memantau status pembayaran kapan saja.</p>
+<div class="va"><b>Metode pembayaran</b><span style="color:var(--mute);font-size:15px">QRIS (semua m-banking dan dompet digital) atau virtual account, atas nama PT Literasi Cerdas Nusantara.</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn gold" href="akun.html#daftar">Buat akun</a><a class="btn ghost" href="akun.html">Masuk</a></div>
+<p style="font-size:13px;color:var(--mute);margin:12px 0 0">Bantuan: WhatsApp admin +62 852-8622-6280</p>
 </div>
 </div>
 </div></section>
@@ -290,25 +277,8 @@ document.addEventListener('click',e=>{if(!m.hidden&&!m.contains(e.target))tog(fa
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){tog(false);b.focus()}});
 m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{tog(false);document.querySelector('.chip.mk[data-mk='+a.dataset.pick+']').click()}));}
 
-{const f=$('fd'),err=$('d-err'),btn=$('d-kirim');
-const gen=()=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',a=new Uint32Array(6);crypto.getRandomValues(a);return 'YE-'+[...a].map(x=>c[x%c.length]).join('')};
-f.addEventListener('submit',async e=>{e.preventDefault();err.textContent='';
-const d={nama:$('d-nama').value.trim(),email:$('d-email').value.trim(),whatsapp:$('d-wa').value.replace(/[^0-9+ ]/g,'').trim(),instansi:$('d-ins').value.trim()||null,program:$('d-prog').value,metode_bayar:'Virtual Account',setuju:$('d-ok').checked};
-if(d.nama.length<3)return err.textContent='Nama lengkap minimal 3 huruf.';
-if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email))return err.textContent='Email belum benar.';
-if(!/^[0-9+ ]{9,20}$/.test(d.whatsapp))return err.textContent='Nomor WhatsApp belum benar.';
-if(!d.program)return err.textContent='Pilih program terlebih dahulu.';
-if(!d.setuju)return err.textContent='Centang persetujuan terlebih dahulu.';
-btn.disabled=true;btn.textContent='Mengirim…';
-let ok=false;for(let i=0;i<3&&!ok;i++){d.kode=gen();try{const r=await fetch(SB+'/rest/v1/pendaftaran',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(d)});if(r.ok)ok=true;else if(r.status!==409)break}catch(x){break}}
-btn.disabled=false;btn.textContent='Daftar dan lanjut ke pembayaran';
-if(!ok)return err.textContent='Pendaftaran belum terkirim. Periksa koneksi lalu coba lagi, atau hubungi admin di WhatsApp +62 852-8622-6280.';
-$('d-kode').textContent=d.kode;$('d-rprog').textContent=d.program;
-$('d-wa-link').href='https://wa.me/6285286226280?text='+encodeURIComponent('Halo admin YUMAEDU, saya '+d.nama+' sudah mendaftar '+d.program+' dengan kode '+d.kode+'. Mohon kirim nomor virtual account untuk pembayaran.');
-f.hidden=true;$('d-ok-box').hidden=false;f.reset();$('daftar').scrollIntoView()});
-$('d-baru').addEventListener('click',()=>{$('d-ok-box').hidden=true;f.hidden=false;$('d-nama').focus()});}
 $('lihatgt').addEventListener('click',()=>document.querySelector('.chip.mk[data-mk=gt]').click());
-$('beli').addEventListener('click',()=>{$('d-prog').value=cur==='gt'?'Paket materi Gambar Teknik':'Paket materi ERP Odoo';$('daftar').scrollIntoView();$('d-nama').focus({preventScroll:true})});
+$('beli').addEventListener('click',()=>{location.href='akun.html?kelas='+(cur==='gt'?'gt-materi':'erp-materi')+'#daftar'});
 $('tutup').addEventListener('click',()=>{try{$('dlg').close()}catch(e){$('dlg').removeAttribute('open')}});
 }
 </script>

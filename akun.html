@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akun YUMAEDU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#0b1626);--card:light-dark(#fff,#13233a);--ink:light-dark(#12213a,#e8eef7);--mute:light-dark(#4a5a73,#a9b8ce);--line:light-dark(#e2e7f0,#24395a);--navy:#0f2a4a;--gold:#f5b544;--goldbg:light-dark(#fff3dc,#3a2c10);--goldink:light-dark(#92400e,#f5c46a);--okbg:light-dark(#dcfce7,#12351f);--okink:light-dark(#166534,#86efac);--errink:light-dark(#b91c1c,#fca5a5)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}h1,h2,h3{line-height:1.15;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:10px;font:inherit;font-weight:700;font-size:15px;border:0;cursor:pointer;text-decoration:none}
+.btn.gold{background:var(--gold);color:#0f2a4a}.btn.ghost{background:transparent;color:inherit;border:1.5px solid var(--line)}.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+header{background:var(--navy);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.logo{font-weight:800;font-size:21px;text-decoration:none;color:#fff}.logo b{color:var(--gold)}
+header nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}header nav a{color:#c9d4e5;text-decoration:none;padding:10px;border-radius:8px;font-size:15px}header nav a:hover{color:#fff;background:#1d3b63}
+#who{color:#c9d4e5;font-size:14px}
+main{padding:36px 0 64px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.auth{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.auth .side{flex:1 1 300px;background:var(--navy);color:#fff;border-radius:16px;padding:26px}
+.auth .side ol{padding-left:20px;margin:12px 0 0;color:#c9d4e5}.auth .side li{margin:8px 0}.auth .side li b{color:#fff}
+.auth .card{flex:999 1 420px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:18px;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:700;background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;color:var(--mute);cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--gold)}
+form.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.f label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.f .full{grid-column:1/-1}
+input,select,textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+.chk{flex-direction:row!important;align-items:flex-start;font-weight:500!important}.chk input{width:20px;min-height:20px;margin-top:2px}
+.msg{font-size:14px;margin:0}.msg.err{color:var(--errink)}.msg.ok{color:var(--okink)}
+h1.t{font-size:28px;margin-bottom:6px}.sub{color:var(--mute);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.kls{display:flex;flex-direction:column;gap:8px}.kls h3{font-size:18px}.kls p{margin:0;color:var(--mute);font-size:14px}
+.harga{font-size:20px;font-weight:800}.harga.na{font-size:14px;font-weight:600;color:var(--goldink)}
+.kls .btn{margin-top:auto}
+.pay{margin-top:24px;border:2px solid var(--gold)}
+.met{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.met label{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer}
+.met label:has(input:checked){border-color:var(--gold);background:var(--goldbg)}
+.met input{width:20px;min-height:20px;margin-top:3px}.met b{display:block}.met span{font-size:13px;color:var(--mute)}
+.kode{font-size:26px;font-weight:800;letter-spacing:2px;background:var(--goldbg);border:1.5px dashed var(--gold);border-radius:12px;padding:8px 16px;display:inline-block;margin:4px 0 12px}
+.note{background:var(--goldbg);color:var(--goldink);border-radius:10px;padding:12px 14px;font-size:14px;margin:12px 0}
+.tbl{width:100%;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600;font-size:13px}
+.st{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.st.menunggu_pembayaran{background:var(--goldbg);color:var(--goldink)}.st.lunas{background:var(--okbg);color:var(--okink)}.st.batal{background:var(--line);color:var(--mute)}
+.sec{margin-top:32px}.sec h2{font-size:21px;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ked td input{min-height:38px;padding:6px 8px;font-size:14px}
+.stat{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px}.stat div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}.stat b{display:block;font-size:22px}.stat span{font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="./">YUMA<b>EDU</b></a>
+<nav><a href="./">Beranda</a><a href="./#bahan-ajar">Bahan Ajar</a><span id="who"></span><button class="btn ghost sm" id="keluar" hidden style="color:#fff;border-color:#3b5a85">Keluar</button></nav>
+</div></header>
+
+<main><div class="wrap">
+<p id="loading" class="sub">Memuat…</p>
+
+<!-- MASUK / DAFTAR -->
+<section id="v-auth" hidden>
+<div class="auth">
+<div class="side"><b style="font-size:19px">Akun peserta YUMAEDU</b>
+<ol><li><b>Daftar akun</b> dengan email dan kata sandi</li><li><b>Pilih kelas</b> pelatihan atau paket materi</li><li><b>Bayar dengan QRIS atau virtual account</b></li><li><b>Akses dibuka</b> setelah pembayaran terkonfirmasi</li></ol>
+<p style="color:#a9b8ce;font-size:14px;margin:18px 0 0">Admin masuk lewat formulir yang sama. Halaman admin terbuka otomatis untuk akun admin.</p></div>
+<div class="card">
+<div class="tabs" role="tablist"><button role="tab" id="t-masuk" aria-selected="true">Masuk</button><button role="tab" id="t-daftar" aria-selected="false">Daftar</button></div>
+<form class="f" id="f-masuk" novalidate>
+<label class="full">Email<input id="m-email" type="email" autocomplete="email" required></label>
+<label class="full">Kata sandi<input id="m-pass" type="password" autocomplete="current-password" required></label>
+<p class="msg full" id="m-msg" aria-live="polite"></p>
+<div class="full row"><button class="btn gold" type="submit" id="m-btn">Masuk</button><button class="btn ghost sm" type="button" id="lupa">Lupa kata sandi</button></div>
+</form>
+<form class="f" id="f-daftar" novalidate hidden>
+<label>Nama lengkap<input id="r-nama" autocomplete="name" required maxlength="120"></label>
+<label>Nomor WhatsApp<input id="r-wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" required maxlength="20"></label>
+<label>Email<input id="r-email" type="email" autocomplete="email" required maxlength="160"></label>
+<label>Instansi atau kampus<input id="r-ins" autocomplete="organization" maxlength="150"></label>
+<label class="full">Kata sandi (minimal 8 karakter)<input id="r-pass" type="password" autocomplete="new-password" required minlength="8"></label>
+<label class="chk full"><input id="r-ok" type="checkbox"> Saya menyetujui data ini dipakai untuk pendaftaran dan dihubungi lewat WhatsApp atau email.</label>
+<p class="msg full" id="r-msg" aria-live="polite"></p>
+<div class="full"><button class="btn gold" type="submit" id="r-btn">Buat akun</button></div>
+</form>
+</div>
+</div>
+</section>
+
+<!-- PESERTA -->
+<section id="v-peserta" hidden>
+<h1 class="t">Halo, <span id="p-nama"></span></h1>
+<p class="sub">Pilih kelas, lalu bayar dengan QRIS atau virtual account.</p>
+<div class="grid" id="p-kelas"></div>
+<div class="card pay" id="p-pay" hidden>
+<h2 style="font-size:21px">Pembayaran: <span id="pay-kelas"></span></h2>
+<p style="margin:6px 0 0">Total tagihan: <b id="pay-harga"></b></p>
+<div class="met" role="radiogroup" aria-label="Metode pembayaran">
+<label><input type="radio" name="met" value="QRIS" checked><div><b>QRIS</b><span>Scan dengan m-banking atau dompet digital apa pun</span></div></label>
+<label><input type="radio" name="met" value="Virtual Account"><div><b>Virtual Account</b><span>Transfer dari ATM, m-banking, atau internet banking</span></div></label>
+</div>
+<p class="msg" id="pay-msg" aria-live="polite"></p>
+<div class="row"><button class="btn gold" id="pay-btn">Buat tagihan</button><button class="btn ghost" id="pay-batal" type="button">Tutup</button></div>
+<div id="pay-hasil" hidden style="margin-top:18px">
+<div>Kode pesanan</div><div class="kode" id="pay-kode"></div>
+<div id="pay-link"></div>
+</div>
+</div>
+<div class="sec"><h2>Pesanan saya</h2><div class="tbl"><table><thead><tr><th>Kode</th><th>Kelas</th><th>Metode</th><th>Tagihan</th><th>Status</th><th></th></tr></thead><tbody id="p-pesanan"></tbody></table></div><p class="sub" id="p-kosong" style="margin-top:10px" hidden>Belum ada pesanan.</p></div>
+</section>
+
+<!-- ADMIN -->
+<section id="v-admin" hidden>
+<h1 class="t">Halaman admin</h1>
+<p class="sub">Kelola pesanan, harga kelas, link pembayaran, dan data peserta.</p>
+<div class="stat" id="a-stat"></div>
+<div class="tabs" role="tablist"><button role="tab" data-a="pes" aria-selected="true">Pesanan</button><button role="tab" data-a="kls" aria-selected="false">Kelas dan pembayaran</button><button role="tab" data-a="usr" aria-selected="false">Peserta</button><button role="tab" data-a="lama" aria-selected="false">Pendaftaran formulir lama</button></div>
+<div data-ap="pes">
+<div class="row" style="margin-bottom:10px"><label style="font-size:14px">Status <select id="a-filter" style="width:auto;min-height:38px;padding:4px 10px"><option value="">Semua</option><option value="menunggu_pembayaran" selected>Menunggu pembayaran</option><option value="lunas">Lunas</option><option value="batal">Batal</option></select></label></div>
+<div class="tbl"><table><thead><tr><th>Waktu</th><th>Kode</th><th>Peserta</th><th>Kelas</th><th>Metode</th><th>Tagihan</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="a-pesanan"></tbody></table></div>
+</div>
+<div data-ap="kls" hidden>
+<p class="note">Isi link pembayaran dari payment gateway atau bank atas nama PT Literasi Cerdas Nusantara (misalnya link pembayaran Midtrans, Xendit, atau Tripay, atau link gambar QRIS resmi). Link harus diawali https://. Kelas tanpa harga tetap bisa dipesan, tetapi tagihannya kosong sampai harga diisi.</p>
+<div class="tbl"><table class="ked"><thead><tr><th>Kelas</th><th>Harga (Rp)</th><th>Link QRIS</th><th>Link virtual account</th><th>Aktif</th><th></th></tr></thead><tbody id="a-kelas"></tbody></table></div>
+</div>
+<div data-ap="usr" hidden><div class="tbl"><table><thead><tr><th>Nama</th><th>Email</th><th>WhatsApp</th><th>Instansi</th><th>Peran</th><th>Daftar</th></tr></thead><tbody id="a-user"></tbody></table></div></div>
+<div data-ap="lama" hidden><div class="tbl"><table><thead><tr><th>Waktu</th><th>Kode</th><th>Nama</th><th>Email</th><th>WhatsApp</th><th>Program</th><th>Status</th></tr></thead><tbody id="a-lama"></tbody></table></div></div>
+</section>
+</div></main>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const sb = createClient('https://pqsndhudkjcvegrilkhw.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBxc25kaHVka2pjdmVncmlsa2h3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MjU5MTEsImV4cCI6MjExMjEwMTkxMX0.fkVDjoVQ0gkz9f25Zl4vfsr2Zar5PHfvwB5mIF389_A');
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp = n => n == null ? null : 'Rp ' + Number(n).toLocaleString('id-ID');
+const tgl = s => new Date(s).toLocaleString('id-ID', {dateStyle:'medium', timeStyle:'short'});
+const ST = {menunggu_pembayaran:'Menunggu pembayaran', lunas:'Lunas', batal:'Batal'};
+const WA = '6285286226280';
+const params = new URLSearchParams(location.search);
+let user = null, profil = null, kelas = [], pilih = null;
+
+function show(v){ for (const id of ['v-auth','v-peserta','v-admin','loading']) $(id).hidden = id !== v; }
+function msg(el, t, ok){ el.textContent = t; el.className = 'msg full ' + (ok ? 'ok' : 'err'); }
+function errText(e){
+  const m = (e && e.message) || String(e);
+  if (/Invalid login/i.test(m)) return 'Email atau kata sandi salah.';
+  if (/Email not confirmed/i.test(m)) return 'Email belum dikonfirmasi. Buka tautan konfirmasi di email Anda.';
+  if (/already registered/i.test(m)) return 'Email ini sudah terdaftar. Silakan masuk.';
+  if (/rate limit/i.test(m)) return 'Terlalu banyak percobaan. Coba lagi beberapa menit lagi.';
+  if (/not authorized/i.test(m)) return 'Pendaftaran belum bisa mengirim email konfirmasi. Hubungi admin lewat WhatsApp +62 852-8622-6280.';
+  return 'Gagal: ' + m;
+}
+
+// ---------- tabs masuk/daftar ----------
+function tab(daftar){ $('t-masuk').setAttribute('aria-selected', !daftar); $('t-daftar').setAttribute('aria-selected', daftar); $('f-masuk').hidden = daftar; $('f-daftar').hidden = !daftar; }
+$('t-masuk').onclick = () => tab(false); $('t-daftar').onclick = () => tab(true);
+if (location.hash === '#daftar') tab(true);
+
+$('f-masuk').onsubmit = async e => {
+  e.preventDefault(); const m = $('m-msg');
+  const email = $('m-email').value.trim(), password = $('m-pass').value;
+  if (!email || !password) return msg(m, 'Isi email dan kata sandi.');
+  $('m-btn').disabled = true; msg(m, 'Memproses…', true);
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  $('m-btn').disabled = false;
+  if (error) msg(m, errText(error)); else m.textContent = '';
+};
+$('lupa').onclick = async () => {
+  const m = $('m-msg'), email = $('m-email').value.trim();
+  if (!/^\S+@\S+\.\S+$/.test(email)) return msg(m, 'Isi email Anda dulu, lalu klik Lupa kata sandi.');
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+  error ? msg(m, errText(error)) : msg(m, 'Tautan atur ulang kata sandi sudah dikirim ke email Anda.', true);
+};
+$('f-daftar').onsubmit = async e => {
+  e.preventDefault(); const m = $('r-msg');
+  const nama = $('r-nama').value.trim(), wa = $('r-wa').value.replace(/[^0-9+ ]/g,'').trim(), email = $('r-email').value.trim(), password = $('r-pass').value, instansi = $('r-ins').value.trim();
+  if (nama.length < 3) return msg(m, 'Nama lengkap minimal 3 huruf.');
+  if (!/^[0-9+ ]{9,20}$/.test(wa)) return msg(m, 'Nomor WhatsApp belum benar.');
+  if (!/^\S+@\S+\.\S+$/.test(email)) return msg(m, 'Format email belum benar.');
+  if (password.length < 8) return msg(m, 'Kata sandi minimal 8 karakter.');
+  if (!$('r-ok').checked) return msg(m, 'Centang persetujuan terlebih dahulu.');
+  $('r-btn').disabled = true; msg(m, 'Membuat akun…', true);
+  const { data, error } = await sb.auth.signUp({ email, password, options: { data: { nama, whatsapp: wa, instansi }, emailRedirectTo: location.origin + location.pathname } });
+  $('r-btn').disabled = false;
+  if (error) return msg(m, errText(error));
+  if (data.user && data.user.identities && data.user.identities.length === 0) return msg(m, 'Email ini sudah terdaftar. Silakan masuk.');
+  if (!data.session) msg(m, 'Akun dibuat. Buka email Anda dan klik tautan konfirmasi, lalu masuk di sini.', true);
+};
+
+$('keluar').onclick = async () => { await sb.auth.signOut(); };
+
+// ---------- peserta ----------
+async function muatKelas(){
+  const { data, error } = await sb.from('kelas').select('*').order('urutan');
+  if (error) throw error; kelas = data;
+}
+function renderKelas(){
+  $('p-kelas').innerHTML = kelas.map(k => `<div class="card kls"><h3>${esc(k.nama)}</h3><p>${esc(k.deskripsi)}</p>${k.harga != null ? `<div class="harga">${rp(k.harga)}</div>` : `<div class="harga na">Harga dikonfirmasi admin</div>`}<button class="btn gold" data-k="${esc(k.id)}">Pilih kelas</button></div>`).join('');
+  $('p-kelas').querySelectorAll('[data-k]').forEach(b => b.onclick = () => bukaBayar(b.dataset.k));
+}
+function bukaBayar(id){
+  pilih = kelas.find(k => k.id === id); if (!pilih) return;
+  $('pay-kelas').textContent = pilih.nama;
+  $('pay-harga').textContent = rp(pilih.harga) || 'dikonfirmasi admin';
+  $('pay-hasil').hidden = true; $('pay-msg').textContent = ''; $('pay-btn').disabled = false;
+  $('p-pay').hidden = false; $('p-pay').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+$('pay-batal').onclick = () => { $('p-pay').hidden = true; };
+function linkBayar(p, k){
+  const url = p.metode === 'QRIS' ? k?.url_qris : k?.url_va;
+  const waText = encodeURIComponent(`Halo admin YUMAEDU, saya ${profil.nama} ingin membayar pesanan ${p.kode} (${k?.nama || p.kelas_id}) dengan ${p.metode}.`);
+  if (url) return `<a class="btn gold" href="${esc(url)}" target="_blank" rel="noopener">Bayar dengan ${esc(p.metode)}</a><p class="note">Pastikan halaman pembayaran atas nama PT Literasi Cerdas Nusantara. Cantumkan kode <b>${esc(p.kode)}</b> bila diminta. Status berubah menjadi lunas setelah admin mengonfirmasi.</p>`;
+  return `<p class="note">Link pembayaran ${esc(p.metode)} untuk kelas ini sedang disiapkan admin. Tagihan Anda sudah tercatat; admin akan mengirim ${p.metode === 'QRIS' ? 'kode QRIS' : 'nomor virtual account'} ke WhatsApp Anda.</p><a class="btn ghost" href="https://wa.me/${WA}?text=${waText}" target="_blank" rel="noopener">Hubungi admin via WhatsApp</a>`;
+}
+$('pay-btn').onclick = async () => {
+  const m = $('pay-msg'); const metode = document.querySelector('input[name=met]:checked').value;
+  $('pay-btn').disabled = true; m.textContent = 'Membuat tagihan…'; m.className = 'msg ok';
+  let { data, error } = await sb.from('pesanan').insert({ kelas_id: pilih.id, metode }).select().single();
+  if (error && error.code === '23505') {
+    ({ data, error } = await sb.from('pesanan').update({ metode }).eq('kelas_id', pilih.id).eq('user_id', user.id).eq('status', 'menunggu_pembayaran').select().single());
+  }
+  $('pay-btn').disabled = false;
+  if (error) { m.textContent = errText(error); m.className = 'msg err'; return; }
+  m.textContent = '';
+  $('pay-kode').textContent = data.kode; $('pay-link').innerHTML = linkBayar(data, pilih); $('pay-hasil').hidden = false;
+  muatPesananSaya();
+};
+async function muatPesananSaya(){
+  const { data, error } = await sb.from('pesanan').select('*').eq('user_id', user.id).order('created_at', { ascending: false });
+  if (error) return;
+  $('p-kosong').hidden = data.length > 0;
+  $('p-pesanan').innerHTML = data.map(p => { const k = kelas.find(x => x.id === p.kelas_id);
+    const aksi = p.status === 'menunggu_pembayaran' ? `<button class="btn gold sm" data-bayar="${p.id}">Bayar</button> <button class="btn ghost sm" data-batal="${p.id}">Batalkan</button>` : p.status === 'lunas' ? `<a class="btn ghost sm" href="./#bahan-ajar">Buka materi</a>` : '';
+    return `<tr><td><b>${esc(p.kode)}</b></td><td>${esc(k?.nama || p.kelas_id)}</td><td>${esc(p.metode)}</td><td>${rp(p.jumlah) || '—'}</td><td><span class="st ${p.status}">${ST[p.status]}</span></td><td style="white-space:nowrap">${aksi}</td></tr>`; }).join('');
+  $('p-pesanan').querySelectorAll('[data-bayar]').forEach(b => b.onclick = () => { const p = data.find(x => x.id === b.dataset.bayar); bukaBayar(p.kelas_id); $('pay-kode').textContent = p.kode; $('pay-link').innerHTML = linkBayar(p, pilih); $('pay-hasil').hidden = false; document.querySelector(`input[name=met][value="${p.metode}"]`).checked = true; });
+  $('p-pesanan').querySelectorAll('[data-batal]').forEach(b => b.onclick = async () => { if (!confirm('Batalkan pesanan ini?')) return; await sb.from('pesanan').update({ status: 'batal' }).eq('id', b.dataset.batal); muatPesananSaya(); });
+}
+
+// ---------- admin ----------
+document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-a]').forEach(x => x.setAttribute('aria-selected', x === b));
+  document.querySelectorAll('[data-ap]').forEach(p => p.hidden = p.dataset.ap !== b.dataset.a);
+});
+let users = [];
+async function muatAdmin(){
+  const [u, ps] = await Promise.all([sb.from('profil').select('*').order('created_at', { ascending: false }), sb.from('pesanan').select('*').order('created_at', { ascending: false })]);
+  users = u.data || []; const semua = ps.data || [];
+  const lunas = semua.filter(p => p.status === 'lunas');
+  $('a-stat').innerHTML = `<div><b>${users.filter(x=>x.peran==='peserta').length}</b><span>peserta</span></div><div><b>${semua.filter(p=>p.status==='menunggu_pembayaran').length}</b><span>menunggu pembayaran</span></div><div><b>${lunas.length}</b><span>lunas</span></div><div><b>${rp(lunas.reduce((a,p)=>a+(p.jumlah||0),0))}</b><span>total lunas</span></div>`;
+  const f = $('a-filter').value; const rows = semua.filter(p => !f || p.status === f);
+  $('a-pesanan').innerHTML = rows.map(p => { const us = users.find(x => x.id === p.user_id) || {}; const k = kelas.find(x => x.id === p.kelas_id);
+    const wa = us.whatsapp ? `<a href="https://wa.me/${esc(us.whatsapp.replace(/[^0-9]/g,'').replace(/^0/,'62'))}" target="_blank" rel="noopener">${esc(us.whatsapp)}</a>` : '';
+    const aksi = p.status === 'menunggu_pembayaran' ? `<button class="btn gold sm" data-lunas="${p.id}">Tandai lunas</button> <button class="btn ghost sm" data-tolak="${p.id}">Batalkan</button>` : p.status === 'lunas' ? `<span style="font-size:13px;color:var(--mute)">${p.dibayar_at ? tgl(p.dibayar_at) : ''}</span>` : '';
+    return `<tr><td>${tgl(p.created_at)}</td><td><b>${esc(p.kode)}</b></td><td>${esc(us.nama)}<br><span style="color:var(--mute)">${esc(us.email)}</span><br>${wa}</td><td>${esc(k?.nama || p.kelas_id)}</td><td>${esc(p.metode)}</td><td>${rp(p.jumlah) || '—'}</td><td><span class="st ${p.status}">${ST[p.status]}</span></td><td style="white-space:nowrap">${aksi}</td></tr>`; }).join('') || '<tr><td colspan="8" style="color:var(--mute)">Tidak ada pesanan.</td></tr>';
+  $('a-pesanan').querySelectorAll('[data-lunas]').forEach(b => b.onclick = async () => { if (!confirm('Pembayaran sudah diterima dan dicek di rekening/gateway? Tandai lunas?')) return; const { error } = await sb.from('pesanan').update({ status: 'lunas' }).eq('id', b.dataset.lunas); if (error) alert(errText(error)); muatAdmin(); });
+  $('a-pesanan').querySelectorAll('[data-tolak]').forEach(b => b.onclick = async () => { if (!confirm('Batalkan pesanan ini?')) return; await sb.from('pesanan').update({ status: 'batal' }).eq('id', b.dataset.tolak); muatAdmin(); });
+  $('a-user').innerHTML = users.map(x => `<tr><td>${esc(x.nama)}</td><td>${esc(x.email)}</td><td>${esc(x.whatsapp)}</td><td>${esc(x.instansi)}</td><td>${esc(x.peran)}</td><td>${tgl(x.created_at)}</td></tr>`).join('');
+  $('a-kelas').innerHTML = kelas.map(k => `<tr data-id="${esc(k.id)}"><td><b>${esc(k.nama)}</b></td><td><input type="number" min="0" step="1000" data-f="harga" value="${k.harga ?? ''}" style="width:130px"></td><td><input type="url" data-f="url_qris" placeholder="https://" value="${esc(k.url_qris)}"></td><td><input type="url" data-f="url_va" placeholder="https://" value="${esc(k.url_va)}"></td><td><input type="checkbox" data-f="aktif" ${k.aktif ? 'checked' : ''} style="width:20px;min-height:20px"></td><td><button class="btn gold sm" data-simpan>Simpan</button><div class="msg" style="font-size:12px"></div></td></tr>`).join('');
+  $('a-kelas').querySelectorAll('[data-simpan]').forEach(b => b.onclick = async () => {
+    const tr = b.closest('tr'), g = n => tr.querySelector(`[data-f=${n}]`), out = tr.querySelector('.msg');
+    const qris = g('url_qris').value.trim() || null, va = g('url_va').value.trim() || null;
+    if ((qris && !/^https:\/\//.test(qris)) || (va && !/^https:\/\//.test(va))) { out.textContent = 'Link harus diawali https://'; out.className = 'msg err'; return; }
+    const h = g('harga').value === '' ? null : Math.round(Number(g('harga').value));
+    const { error } = await sb.from('kelas').update({ harga: h, url_qris: qris, url_va: va, aktif: g('aktif').checked }).eq('id', tr.dataset.id);
+    out.textContent = error ? errText(error) : 'Tersimpan'; out.className = 'msg ' + (error ? 'err' : 'ok');
+    if (!error) await muatKelas();
+  });
+  const lama = await sb.from('pendaftaran').select('*').order('created_at', { ascending: false });
+  $('a-lama').innerHTML = (lama.data || []).map(r => `<tr><td>${tgl(r.created_at)}</td><td>${esc(r.kode)}</td><td>${esc(r.nama)}</td><td>${esc(r.email)}</td><td>${esc(r.whatsapp)}</td><td>${esc(r.program)}</td><td>${esc(ST[r.status] || r.status)}</td></tr>`).join('') || '<tr><td colspan="7" style="color:var(--mute)">Belum ada data.</td></tr>';
+}
+$('a-filter').onchange = muatAdmin;
+
+// ---------- sesi ----------
+async function masuk(session){
+  user = session?.user || null;
+  $('keluar').hidden = !user; $('who').textContent = '';
+  if (!user) { profil = null; show('v-auth'); return; }
+  const { data } = await sb.from('profil').select('*').eq('id', user.id).single();
+  profil = data || { nama: user.email, peran: 'peserta' };
+  $('who').textContent = profil.nama + (profil.peran === 'admin' ? ' · admin' : '');
+  await muatKelas();
+  if (profil.peran === 'admin') { show('v-admin'); muatAdmin(); }
+  else {
+    show('v-peserta'); $('p-nama').textContent = profil.nama; renderKelas(); muatPesananSaya();
+    const k = params.get('kelas'); if (k && kelas.some(x => x.id === k)) bukaBayar(k);
+  }
+}
+let last;
+sb.auth.onAuthStateChange((ev, session) => {
+  if (ev === 'PASSWORD_RECOVERY') setTimeout(async () => { const p = prompt('Masukkan kata sandi baru (minimal 8 karakter):'); if (p && p.length >= 8) { const { error } = await sb.auth.updateUser({ password: p }); alert(error ? errText(error) : 'Kata sandi berhasil diganti.'); } }, 0);
+  const id = session?.user?.id || null; if (id === last && ev !== 'SIGNED_IN') return; last = id;
+  setTimeout(() => masuk(session).catch(e => { show('v-auth'); msg($('m-msg'), errText(e)); }), 0);
+});
+</script>
+</body>
+</html>

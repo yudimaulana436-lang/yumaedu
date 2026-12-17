@@ -85,7 +85,7 @@ details.p{background:var(--card);border:1px solid var(--line);border-radius:14px
 details.p summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:16px 18px}
 details.p summary::-webkit-details-marker{display:none}
 .no{width:50px;height:50px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-weight:800;flex:none;text-align:center;line-height:1}.no small{display:block;font-size:10px;font-weight:500;color:var(--mute)}
-.pt{flex:1 1 260px}.pt b{display:block;font-size:17px}.pt span{font-size:14px;color:var(--mute)}
+.pt{flex:1 1 260px}.chev{width:12px;height:12px;border-right:2.5px solid var(--mute);border-bottom:2.5px solid var(--mute);transform:rotate(45deg);margin:0 6px;transition:transform .2s;flex:none}details[open] .chev{transform:rotate(-135deg)}details.p summary:hover{background:var(--bg);border-radius:14px}.meta{font-weight:600;color:var(--ink)!important}.pt b{display:block;font-size:17px}.pt span{font-size:14px;color:var(--mute)}
 .tags{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:700}.tags span{padding:6px 10px;border-radius:8px}
 .t-pdf{background:#e3ecfb;color:#1e40af}.t-ppt{background:#fde8e1;color:#9a3412}.t-vid{background:#fde2e2;color:#991b1b}.t-lock{background:var(--bg);color:var(--mute);border:1px solid var(--line)}
 .body{padding:0 18px 18px 82px;font-size:15px}@media(max-width:600px){.body{padding-left:18px}}
@@ -93,7 +93,7 @@ details.p summary::-webkit-details-marker{display:none}
 </style>
 <section class="sec" id="bahan-ajar"><div class="wrap">
 <h2>Bahan ajar ERP Odoo</h2>
-<p class="sub">Disusun dari buku Bahan Ajar ERP Odoo. Klik setiap pertemuan untuk melihat capaian dan sub-babnya. PDF ringkasan dan pertemuan 1 terbuka gratis.</p>
+<p class="sub">Disusun dari buku Bahan Ajar ERP Odoo. Klik judul pertemuan untuk membuka capaian, sub-bab, dan file materinya. PDF ringkasan dan pertemuan 1 terbuka gratis.</p>
 <div class="ba">
 <aside>
 <label for="q">Cari materi</label>
@@ -113,21 +113,21 @@ details.p summary::-webkit-details-marker{display:none}
 
 <style>
 .gt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
-.gt div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.gt i{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--goldbg);color:var(--goldink);font-weight:800;margin-bottom:10px}
+.gt details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;align-self:start}.gt summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px}.gt summary::-webkit-details-marker{display:none}.gt summary b{flex:1}.gt details>span{display:block;margin-top:10px}
+.gt i{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--goldbg);color:var(--goldink);font-weight:800;flex:none}
 .gt b{display:block;font-size:17px}.gt span{font-size:14px;color:var(--mute)}
 .mix{display:flex;height:14px;border-radius:999px;overflow:hidden;margin:10px 0 6px}.mix span{display:block}
 </style>
 <section class="sec" id="gambar-teknik"><div class="wrap">
 <h2>Gambar Teknik dengan SolidWorks</h2>
-<p class="sub">Mata kuliah terpisah dari ERP. Mahasiswa belajar dari sketsa sampai daftar bahan, lalu diuji lewat CBT dan praktik langsung di SolidWorks.</p>
+<p class="sub">Mata kuliah terpisah dari ERP. Mahasiswa belajar dari sketsa sampai daftar bahan, lalu diuji lewat CBT dan praktik langsung di SolidWorks. Klik judul materi untuk melihat isinya.</p>
 <div class="gt">
-<div><i>1</i><b>Sketch</b><span>Status under, fully, dan over defined, relasi, Mirror, dan pola sketsa.</span></div>
-<div><i>2</i><b>Part modeling</b><span>Extrude, Revolve, Shell, Hole Wizard, fillet, chamfer, material, dan Mass Properties.</span></div>
-<div><i>3</i><b>Assembly</b><span>Mate Concentric dan Coincident, Interference Detection, Exploded View, Toolbox.</span></div>
-<div><i>4</i><b>Drawing</b><span>Standard 3 View, proyeksi Eropa, skala, potongan, detail, dan title block.</span></div>
-<div><i>5</i><b>Bill of Materials</b><span>Tabel BOM, balloon, BOM indented, Custom Properties, dan hitung kebutuhan komponen.</span></div>
-<div><i>6</i><b>Praktik terpadu</b><span>Alur sketsa sampai BOM dan pemeriksaan desain sebelum dikirim ke produksi.</span></div>
+<details><summary><i>1</i><b>Sketch</b><span class="chev" aria-hidden="true"></span></summary><span>Status under, fully, dan over defined, relasi, Mirror, dan pola sketsa.</span></details>
+<details><summary><i>2</i><b>Part modeling</b><span class="chev" aria-hidden="true"></span></summary><span>Extrude, Revolve, Shell, Hole Wizard, fillet, chamfer, material, dan Mass Properties.</span></details>
+<details><summary><i>3</i><b>Assembly</b><span class="chev" aria-hidden="true"></span></summary><span>Mate Concentric dan Coincident, Interference Detection, Exploded View, Toolbox.</span></details>
+<details><summary><i>4</i><b>Drawing</b><span class="chev" aria-hidden="true"></span></summary><span>Standard 3 View, proyeksi Eropa, skala, potongan, detail, dan title block.</span></details>
+<details><summary><i>5</i><b>Bill of Materials</b><span class="chev" aria-hidden="true"></span></summary><span>Tabel BOM, balloon, BOM indented, Custom Properties, dan hitung kebutuhan komponen.</span></details>
+<details><summary><i>6</i><b>Praktik terpadu</b><span class="chev" aria-hidden="true"></span></summary><span>Alur sketsa sampai BOM dan pemeriksaan desain sebelum dikirim ke produksi.</span></details>
 </div>
 <div style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:16px">
 <b style="font-size:18px">Ujian CBT Gambar Teknik: 51 soal, 425 poin</b>
@@ -243,7 +243,7 @@ const $=i=>document.getElementById(i);
 function draw(){
 const q=$('q').value.trim().toLowerCase();
 const rows=data.filter(p=>(filt==='semua'||p.jenis.startsWith(filt))&&(!q||(p.judul+' '+p.sub_bab.map(s=>s.judul).join(' ')).toLowerCase().includes(q)));
-$('list').innerHTML=rows.length?rows.map(p=>`<details class="p"><summary><span class="no"><span><small>Pert.</small>${p.nomor}</span></span><span class="pt"><b>${esc(p.judul)}</b><span>${esc(p.jenis)}${p.tool&&p.tool!=='-'?' · '+esc(p.tool):''} · ${p.sub_bab.length} sub-bab</span></span><span class="tags"><span class="t-pdf">PDF gratis</span>${p.gratis?'<span class="t-ppt">PPT</span><span class="t-vid">Video</span>':'<span class="t-lock">PPT + Video terkunci</span>'}</span></summary><div class="body"><p><b>Capaian:</b> ${esc(p.capaian)}</p><ol>${p.sub_bab.map(s=>`<li>${esc(s.judul)}</li>`).join('')}</ol></div></details>`).join(''):'<p style="color:var(--mute)">Tidak ada pertemuan yang cocok.</p>';
+$('list').innerHTML=rows.length?rows.map(p=>`<details class="p"${q?' open':''}><summary><span class="no"><span><small>Pert.</small>${p.nomor}</span></span><span class="pt"><b>${esc(p.judul)}</b></span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p class="meta">${esc(p.jenis)}${p.tool&&p.tool!=='-'?' · '+esc(p.tool):''} · ${p.sub_bab.length} sub-bab</p><div class="tags" style="margin-bottom:12px"><span class="t-pdf">PDF gratis</span>${p.gratis?'<span class="t-ppt">PPT</span><span class="t-vid">Video</span>':'<span class="t-lock">PPT + Video terkunci</span>'}</div><p><b>Capaian:</b> ${esc(p.capaian)}</p><ol>${p.sub_bab.map(s=>`<li>${esc(s.judul)}</li>`).join('')}</ol></div></details>`).join(''):'<p style="color:var(--mute)">Tidak ada pertemuan yang cocok.</p>';
 }
 function set(d,live){data=d.slice().sort((a,b)=>a.nomor-b.nomor);data.forEach(p=>p.sub_bab.sort((a,b)=>a.urutan-b.urutan));$('np').textContent=$('f-pert').textContent=data.length;$('st').textContent=data.length+' pertemuan · '+(live?'data langsung dari database Supabase':'salinan data database (pratinjau)');draw()}
 fetch(SB+'/rest/v1/pertemuan?select=nomor,judul,jenis,tool,capaian,gratis,sub_bab(urutan,judul),mata_kuliah!inner(kode)&mata_kuliah.kode=eq.22TID0433&order=nomor',{headers:{apikey:KEY,Authorization:'Bearer '+KEY}}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>d.length?set(d,true):set(SNAP,false)).catch(()=>set(SNAP,false));

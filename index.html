@@ -28,10 +28,14 @@ header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;flex-wrap:wrap;padding-block:8px}
 .logo{font-weight:800;font-size:21px;text-decoration:none;color:#fff}.logo b{color:var(--gold)}
 nav{display:flex;gap:4px;flex-wrap:wrap}nav a{color:#c9d4e5;text-decoration:none;font-size:15px;font-weight:500;padding:10px 10px;border-radius:8px}nav a:hover{color:#fff;background:#1d3b63}
+.dd{position:relative}.dd>button{font:inherit;font-size:15px;font-weight:500;color:#c9d4e5;background:none;border:0;padding:10px 10px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:44px}.dd>button:hover,.dd>button[aria-expanded=true]{color:#fff;background:#1d3b63}
+.car{width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.ddm{position:absolute;top:calc(100% + 6px);left:0;min-width:270px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.18);z-index:10}
+.ddm a{display:block;color:var(--ink)!important;padding:10px 12px;border-radius:8px}.ddm a:hover{background:var(--goldbg)!important}.ddm b{display:block;font-size:15px}.ddm span{font-size:13px;color:var(--mute)}
 </style>
 <header><div class="wrap">
 <a class="logo" href="#beranda">YUMA<b>EDU</b></a>
-<nav aria-label="Menu utama"><a href="#layanan">Layanan</a><a href="#bahan-ajar">Bahan Ajar</a><a href="#kelas">Kelas & Sertifikat</a><a href="#cbt">Ujian CBT</a><a href="#olah-data">Olah Data</a><a href="#profil">Profil</a></nav>
+<nav aria-label="Menu utama"><a href="#layanan">Layanan</a><div class="dd"><button type="button" id="ddb" aria-expanded="false" aria-controls="ddm">Bahan Ajar <span class="car" aria-hidden="true"></span></button><div class="ddm" id="ddm" hidden><a href="#bahan-ajar" data-pick="erp"><b>ERP Odoo</b><span>21 pertemuan · teori dan praktikum</span></a><a href="#bahan-ajar" data-pick="gt"><b>Gambar Teknik</b><span>6 BAB · praktik SolidWorks</span></a></div></div><a href="#kelas">Kelas & Sertifikat</a><a href="#cbt">Ujian CBT</a><a href="#olah-data">Olah Data</a><a href="#profil">Profil</a></nav>
 </div></header>
 
 <style>
@@ -233,6 +237,11 @@ for(const k of Object.keys(MK)){const m=MK[k];fetch(SB+'/rest/v1/pertemuan?selec
 $('q').addEventListener('input',draw);
 document.querySelectorAll('.chip.f').forEach(b=>b.addEventListener('click',()=>{filt=b.dataset.f;document.querySelectorAll('.chip.f').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));
 document.querySelectorAll('.chip.mk').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.mk;filt='semua';$('q').value='';document.querySelectorAll('.chip.mk').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.chip.f').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='semua'));draw()}));
+{const b=$('ddb'),m=$('ddm'),tog=o=>{m.hidden=!o;b.setAttribute('aria-expanded',o)};
+b.addEventListener('click',e=>{e.stopPropagation();tog(m.hidden)});
+document.addEventListener('click',e=>{if(!m.hidden&&!m.contains(e.target))tog(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){tog(false);b.focus()}});
+m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{tog(false);document.querySelector('.chip.mk[data-mk='+a.dataset.pick+']').click()}));}
 $('lihatgt').addEventListener('click',()=>document.querySelector('.chip.mk[data-mk=gt]').click());
 $('beli').addEventListener('click',()=>{try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}});
 $('tutup').addEventListener('click',()=>{try{$('dlg').close()}catch(e){$('dlg').removeAttribute('open')}});

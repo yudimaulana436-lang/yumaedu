@@ -115,6 +115,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;p
 <div id="pay-link"></div>
 </div>
 </div>
+<div class="card" style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><div><b>Ujian CBT dengan pengawasan kamera</b><p style="margin:4px 0 0;color:var(--mute);font-size:14px">Siapkan kamera dan kode akses dari dosen.</p></div><a class="btn gold" href="ujian.html">Masuk ke ujian</a></div>
 <div class="sec"><h2>Pesanan saya</h2><div class="tbl"><table><thead><tr><th>Kode</th><th>Kelas</th><th>Metode</th><th>Tagihan</th><th>Status</th><th></th></tr></thead><tbody id="p-pesanan"></tbody></table></div><p class="sub" id="p-kosong" style="margin-top:10px" hidden>Belum ada pesanan.</p></div>
 </section>
 
@@ -123,7 +124,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;p
 <h1 class="t">Halaman admin</h1>
 <p class="sub">Kelola pesanan, harga kelas, link pembayaran, dan data peserta.</p>
 <div class="stat" id="a-stat"></div>
-<div class="tabs" role="tablist"><button role="tab" data-a="pes" aria-selected="true">Pesanan</button><button role="tab" data-a="kls" aria-selected="false">Kelas dan pembayaran</button><button role="tab" data-a="usr" aria-selected="false">Peserta</button><button role="tab" data-a="lama" aria-selected="false">Pendaftaran formulir lama</button></div>
+<div class="tabs" role="tablist"><button role="tab" data-a="pes" aria-selected="true">Pesanan</button><button role="tab" data-a="kls" aria-selected="false">Kelas dan pembayaran</button><button role="tab" data-a="usr" aria-selected="false">Peserta</button><button role="tab" data-a="awas" aria-selected="false">Pengawasan ujian</button><button role="tab" data-a="lama" aria-selected="false">Pendaftaran formulir lama</button></div>
 <div data-ap="pes">
 <div class="row" style="margin-bottom:10px"><label style="font-size:14px">Status <select id="a-filter" style="width:auto;min-height:38px;padding:4px 10px"><option value="">Semua</option><option value="menunggu_pembayaran" selected>Menunggu pembayaran</option><option value="lunas">Lunas</option><option value="batal">Batal</option></select></label></div>
 <div class="tbl"><table><thead><tr><th>Waktu</th><th>Kode</th><th>Peserta</th><th>Kelas</th><th>Metode</th><th>Tagihan</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="a-pesanan"></tbody></table></div>
@@ -133,6 +134,14 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;p
 <div class="tbl"><table class="ked"><thead><tr><th>Kelas</th><th>Harga (Rp)</th><th>Link QRIS</th><th>Link virtual account</th><th>Aktif</th><th></th></tr></thead><tbody id="a-kelas"></tbody></table></div>
 </div>
 <div data-ap="usr" hidden><div class="tbl"><table><thead><tr><th>Nama</th><th>Email</th><th>WhatsApp</th><th>Instansi</th><th>Peran</th><th>Daftar</th></tr></thead><tbody id="a-user"></tbody></table></div></div>
+<div data-ap="awas" hidden>
+<h3 style="font-size:17px;margin:4px 0 8px">Pengaturan ujian</h3>
+<div class="tbl"><table class="ked"><thead><tr><th>Ujian</th><th>Durasi (menit)</th><th>Maks percobaan</th><th>Foto tiap (detik)</th><th>Kode akses baru</th><th>Dibuka</th><th></th></tr></thead><tbody id="u-set"></tbody></table></div>
+<p class="sub" style="font-size:13px;margin:8px 0 0">Kode akses disimpan terenkripsi dan tidak dapat dilihat lagi. Isi kolom kode hanya bila ingin menggantinya. Link ujian untuk peserta: <a href="ujian.html" target="_blank" rel="noopener"><b>ujian.html</b></a></p>
+<h3 style="font-size:17px;margin:24px 0 8px">Sesi peserta</h3>
+<div class="tbl"><table><thead><tr><th>Mulai</th><th>Peserta</th><th>Ujian</th><th>Status</th><th>Nilai PG</th><th>Nilai esai</th><th>Pelanggaran</th><th></th></tr></thead><tbody id="u-sesi"></tbody></table></div>
+<div class="card" id="u-detail" hidden style="margin-top:18px"></div>
+</div>
 <div data-ap="lama" hidden><div class="tbl"><table><thead><tr><th>Waktu</th><th>Kode</th><th>Nama</th><th>Email</th><th>WhatsApp</th><th>Program</th><th>Status</th></tr></thead><tbody id="a-lama"></tbody></table></div></div>
 </section>
 </div></main>
@@ -280,6 +289,64 @@ async function muatAdmin(){
 }
 $('a-filter').onchange = muatAdmin;
 
+// ---------- pengawasan ujian (admin) ----------
+const JL = { kamera_aktif:'Kamera aktif', foto:'Foto berkala', tab_pindah:'Pindah tab', kembali_ke_tab:'Kembali ke tab', layar_penuh_keluar:'Keluar layar penuh', wajah_tidak_terlihat:'Wajah tidak terlihat', wajah_lebih_dari_satu:'Lebih dari satu wajah', kamera_mati:'Kamera terputus', salin_tempel:'Salin/tempel', klik_kanan:'Klik kanan', selesai:'Selesai' };
+const SU = { berjalan:'Berjalan', selesai:'Selesai', dihentikan:'Dihentikan' };
+let ujianAdm = [], sesiAdm = [];
+async function muatAwas(){
+  const [u, s] = await Promise.all([sb.from('ujian').select('id,nama,mata_kuliah_id,durasi_menit,maks_percobaan,interval_foto_detik,aktif').order('nama'), sb.from('sesi_ujian').select('*').order('mulai', { ascending: false })]);
+  ujianAdm = u.data || []; sesiAdm = s.data || [];
+  $('u-set').innerHTML = ujianAdm.map(x => `<tr data-id="${esc(x.id)}"><td><b>${esc(x.nama)}</b></td><td><input type="number" min="5" max="600" data-f="durasi_menit" value="${x.durasi_menit}" style="width:90px"></td><td><input type="number" min="1" max="5" data-f="maks_percobaan" value="${x.maks_percobaan}" style="width:70px"></td><td><input type="number" min="10" max="300" data-f="interval_foto_detik" value="${x.interval_foto_detik}" style="width:80px"></td><td><input type="text" data-f="kode" placeholder="biarkan kosong" autocomplete="off" style="width:150px"></td><td><input type="checkbox" data-f="aktif" ${x.aktif ? 'checked' : ''} style="width:20px;min-height:20px"></td><td><button class="btn gold sm" data-us>Simpan</button><div class="msg" style="font-size:12px"></div></td></tr>`).join('');
+  $('u-set').querySelectorAll('[data-us]').forEach(b => b.onclick = async () => {
+    const tr = b.closest('tr'), g = n => tr.querySelector(`[data-f=${n}]`), out = tr.querySelector('.msg'), id = tr.dataset.id;
+    const kode = g('kode').value.trim();
+    if (kode) { const r = await sb.rpc('atur_kode_ujian', { p_ujian: id, p_kode: kode }); if (r.error) { out.textContent = errText(r.error); out.className = 'msg err'; return; } g('kode').value = ''; }
+    const { error } = await sb.from('ujian').update({ durasi_menit: +g('durasi_menit').value, maks_percobaan: +g('maks_percobaan').value, interval_foto_detik: +g('interval_foto_detik').value, aktif: g('aktif').checked }).eq('id', id);
+    out.textContent = error ? errText(error) : (kode ? 'Tersimpan, kode akses diganti' : 'Tersimpan'); out.className = 'msg ' + (error ? 'err' : 'ok');
+  });
+  const nmU = id => ujianAdm.find(x => x.id === id)?.nama || id;
+  const esaiTotal = x => Object.values(x.nilai_esai || {}).reduce((a, v) => a + (+v || 0), 0);
+  $('u-sesi').innerHTML = sesiAdm.map(x => { const us = users.find(p => p.id === x.user_id) || {}; const lewat = x.status === 'berjalan' && new Date(x.batas_waktu) < new Date();
+    return `<tr><td>${tgl(x.mulai)}</td><td>${esc(us.nama)}<br><span style="color:var(--mute)">${esc(us.email)}</span></td><td>${esc(nmU(x.ujian_id))}</td><td><span class="st ${x.status === 'selesai' ? 'lunas' : x.status === 'berjalan' ? 'menunggu_pembayaran' : 'batal'}">${SU[x.status]}${lewat ? ' (waktu habis)' : ''}</span></td><td>${x.skor_pg != null ? x.skor_pg + ' / ' + x.skor_maks_pg : '—'}</td><td>${Object.keys(x.nilai_esai || {}).length ? esaiTotal(x) : '—'}</td><td><b style="color:${x.jumlah_pelanggaran ? 'var(--errink)' : 'inherit'}">${x.jumlah_pelanggaran}</b></td><td><button class="btn ghost sm" data-det="${x.id}">Detail</button></td></tr>`; }).join('') || '<tr><td colspan="8" style="color:var(--mute)">Belum ada peserta yang mengikuti ujian.</td></tr>';
+  $('u-sesi').querySelectorAll('[data-det]').forEach(b => b.onclick = () => detailSesi(b.dataset.det));
+}
+async function detailSesi(id){
+  const x = sesiAdm.find(s => s.id === id); const us = users.find(p => p.id === x.user_id) || {}; const box = $('u-detail');
+  box.hidden = false; box.innerHTML = 'Memuat…'; box.scrollIntoView({ behavior: 'smooth' });
+  const u = ujianAdm.find(v => v.id === x.ujian_id);
+  const [lg, bs] = await Promise.all([sb.from('log_ujian').select('*').eq('sesi_id', id).order('waktu'), sb.from('bank_soal').select('*').order('nomor')]);
+  const logs = lg.data || []; const soalAll = bs.data || [];
+  const paths = logs.filter(l => l.foto_path).map(l => l.foto_path); const urls = {};
+  for (let i = 0; i < paths.length; i += 100) { const r = await sb.storage.from('pengawasan').createSignedUrls(paths.slice(i, i + 100), 3600); (r.data || []).forEach(d => { if (d.signedUrl) urls[d.path] = d.signedUrl; }); }
+  const pel = logs.filter(l => !['foto','kamera_aktif','kembali_ke_tab','selesai','klik_kanan'].includes(l.jenis));
+  const foto = logs.filter(l => l.foto_path && urls[l.foto_path]);
+  const jw = x.jawaban || {}; const ne = x.nilai_esai || {};
+  const mk = u?.mata_kuliah_id; const soalU = soalAll.filter(q => q.mata_kuliah_id === mk); const esai = soalU.filter(q => q.tipe !== 'pg');
+  const pgSalah = soalU.filter(q => q.tipe === 'pg' && jw[q.id] && String(jw[q.id]).toUpperCase() !== q.kunci).length;
+  box.innerHTML = `<div class="row" style="justify-content:space-between"><h3 style="font-size:19px">${esc(us.nama)} · ${esc(u?.nama || x.ujian_id)}</h3><button class="btn ghost sm" id="d-tutup">Tutup</button></div>
+  <p class="sub" style="margin:4px 0 12px">Mulai ${tgl(x.mulai)}${x.selesai ? ' · selesai ' + tgl(x.selesai) : ''} · status ${SU[x.status]}${x.catatan_admin ? ' · ' + esc(x.catatan_admin) : ''}</p>
+  ${x.status === 'berjalan' ? '<button class="btn gold sm" id="d-akhiri">Akhiri sesi dan nilai</button>' : ''}
+  <div class="stat" style="margin-top:12px"><div><b>${x.skor_pg ?? '—'}${x.skor_maks_pg ? ' / ' + x.skor_maks_pg : ''}</b><span>nilai PG otomatis (${pgSalah} salah)</span></div><div><b id="d-esai-tot">${Object.values(ne).reduce((a, v) => a + (+v || 0), 0)}</b><span>nilai esai</span></div><div><b style="color:${pel.length ? 'var(--errink)' : 'inherit'}">${pel.length}</b><span>pelanggaran</span></div><div><b>${foto.length}</b><span>foto</span></div></div>
+  <h4 style="margin:20px 0 8px">Foto pengawasan</h4>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">${foto.map(l => `<figure style="margin:0"><a href="${urls[l.foto_path]}" target="_blank" rel="noopener"><img src="${urls[l.foto_path]}" alt="Foto ${esc(JL[l.jenis] || l.jenis)}" loading="lazy" style="width:100%;border-radius:8px;display:block;${l.jenis !== 'foto' && l.jenis !== 'selesai' ? 'outline:3px solid #dc2626' : ''}"></a><figcaption style="font-size:12px;color:var(--mute)">${new Date(l.waktu).toLocaleTimeString('id-ID')} · ${esc(JL[l.jenis] || l.jenis)}</figcaption></figure>`).join('') || '<span style="color:var(--mute)">Belum ada foto.</span>'}</div>
+  <h4 style="margin:20px 0 8px">Catatan aktivitas</h4>
+  <div class="tbl"><table><thead><tr><th>Waktu</th><th>Kejadian</th><th>Keterangan</th></tr></thead><tbody>${logs.filter(l => l.jenis !== 'foto' || l.keterangan).map(l => `<tr><td>${new Date(l.waktu).toLocaleTimeString('id-ID')}</td><td>${['foto','kamera_aktif','kembali_ke_tab','selesai'].includes(l.jenis) ? esc(JL[l.jenis] || l.jenis) : `<b style="color:var(--errink)">${esc(JL[l.jenis] || l.jenis)}</b>`}</td><td>${esc(l.keterangan)}</td></tr>`).join('')}</tbody></table></div>
+  <h4 style="margin:20px 0 8px">Penilaian esai, hitungan, dan studi kasus</h4>
+  <div id="d-esai">${esai.map(q => `<div style="border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px"><div style="font-size:13px;color:var(--mute)">Soal ${q.nomor} · ${esc(q.tipe)} · ${q.poin} poin</div><p style="margin:6px 0;font-weight:600;white-space:pre-wrap">${esc(q.pertanyaan)}</p><div style="background:var(--bg);border-radius:8px;padding:10px;white-space:pre-wrap;font-size:14px">${esc(jw[q.id]) || '<i style="color:var(--mute)">Tidak dijawab</i>'}</div>${q.kunci || q.rubrik ? `<p style="font-size:13px;color:var(--goldink);margin:8px 0 0;white-space:pre-wrap"><b>Kunci/rubrik:</b> ${esc([q.kunci, q.rubrik].filter(Boolean).join(' · '))}</p>` : ''}<label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px;font-weight:600">Nilai <input type="number" min="0" max="${q.poin}" step="0.5" data-q="${q.id}" value="${ne[q.id] ?? ''}" style="width:90px;min-height:36px"> / ${q.poin}</label></div>`).join('')}</div>
+  <div class="row"><button class="btn gold" id="d-simpan">Simpan nilai esai</button><span class="msg" id="d-msg"></span></div>`;
+  $('d-tutup').onclick = () => { box.hidden = true; };
+  if ($('d-akhiri')) $('d-akhiri').onclick = async () => { const r = await sb.rpc('selesai_ujian', { p_sesi: id, p_jawaban: null, p_alasan: 'diakhiri admin' }); if (r.error) alert(errText(r.error)); await muatAwas(); detailSesi(id); };
+  $('d-simpan').onclick = async () => {
+    const n = {}; let bad = false;
+    box.querySelectorAll('[data-q]').forEach(i => { if (i.value !== '') { const v = +i.value, mx = +i.max; if (v < 0 || v > mx) bad = true; n[i.dataset.q] = v; } });
+    if (bad) { $('d-msg').textContent = 'Ada nilai di luar batas poin soal.'; $('d-msg').className = 'msg err'; return; }
+    const { error } = await sb.from('sesi_ujian').update({ nilai_esai: n }).eq('id', id);
+    $('d-msg').textContent = error ? errText(error) : 'Nilai tersimpan'; $('d-msg').className = 'msg ' + (error ? 'err' : 'ok');
+    if (!error) { $('d-esai-tot').textContent = Object.values(n).reduce((a, v) => a + v, 0); x.nilai_esai = n; muatAwas(); }
+  };
+}
+
+
 // ---------- sesi ----------
 async function masuk(session){
   user = session?.user || null;
@@ -289,7 +356,8 @@ async function masuk(session){
   profil = data || { nama: user.email, peran: 'peserta' };
   $('who').textContent = profil.nama + (profil.peran === 'admin' ? ' · admin' : '');
   await muatKelas();
-  if (profil.peran === 'admin') { show('v-admin'); muatAdmin(); }
+  const nx = params.get('next'); if (nx && /^[a-z]+\.html$/.test(nx)) { location.href = nx; return; }
+  if (profil.peran === 'admin') { show('v-admin'); muatAdmin().then(muatAwas); }
   else {
     show('v-peserta'); $('p-nama').textContent = profil.nama; renderKelas(); muatPesananSaya();
     const k = params.get('kelas'); if (k && kelas.some(x => x.id === k)) bukaBayar(k);
